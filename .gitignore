@@ -1,0 +1,17 @@
+# Compilados
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Configuracion local y secretos
+.env
+*.p12
+*.jks
+
+# Sistema
+.DS_Store
+Thumbs.db
