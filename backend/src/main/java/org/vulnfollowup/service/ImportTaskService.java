@@ -1,5 +1,7 @@
 package org.vulnfollowup.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.vulnfollowup.exception.NotFoundException;
@@ -11,48 +13,50 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Lanza las importaciones JSON en segundo plano y guarda su estado.
  *
  * Recursos compartidos entre hilos y como se protegen:
- *  - tasks:            ConcurrentHashMap -> varios hilos meten y leen tareas sin corromper el mapa.
- *  - nextId:           AtomicLong        -> dos peticiones a la vez nunca reciben el mismo id.
- *  - runningImports:   AtomicInteger     -> contador de importaciones en curso; lo suben y bajan
- *                                           los hilos del pool sin perder ninguna actualizacion.
+ *  - tasks:          ConcurrentHashMap -> lo escriben los hilos del pool y lo leen las peticiones HTTP.
+ *  - nextId:         AtomicInteger     -> dos peticiones a la vez nunca reciben el mismo id.
+ *  - runningImports: AtomicInteger     -> contador de importaciones en curso sin perder sumas.
  */
 @Service
 public class ImportTaskService {
 
     private final ExecutorService importExecutor;
-    private final JsonImporter importer;
     private final Path dataDir;
+    private final ObjectMapper mapper = new ObjectMapper();
 
-    private final Map<Long, ImportTask> tasks = new ConcurrentHashMap<>();
-    private final AtomicLong nextId = new AtomicLong(1);
+    private final Map<Integer, ImportTask> tasks = new ConcurrentHashMap<>();
+    private final AtomicInteger nextId = new AtomicInteger(1);
     private final AtomicInteger runningImports = new AtomicInteger(0);
 
-    public ImportTaskService(ExecutorService importExecutor,
-                             JsonImporter importer,
-                             @Value("${app.import.data-dir}") String dataDir) {
+    public ImportTaskService(ExecutorService importExecutor, @Value("${app.import.data-dir}") String dataDir) {
         this.importExecutor = importExecutor;
-        this.importer = importer;
         this.dataDir = Path.of(dataDir);
     }
 
-    /** Crea la tarea, la manda al pool y vuelve enseguida (no espera a que termine). */
+    /** Crea la tarea, la manda al pool y vuelve enseguida, sin esperar a que termine. */
     public ImportTask launch(String fileName) {
-        Path file = resolveFile(fileName);
+        if (fileName.contains("..") || !fileName.endsWith(".json")) {
+            throw new IllegalArgumentException("Nombre de fichero no valido: " + fileName);
+        }
+        Path file = dataDir.resolve(fileName);
+        if (!Files.exists(file)) {
+            throw new NotFoundException("No existe el fichero " + fileName);
+        }
 
-        ImportTask task = new ImportTask(nextId.getAndIncrement(), fileName);
-        tasks.put(task.getId(), task);
+        int id = nextId.getAndIncrement();
+        ImportTask task = new ImportTask(id, fileName, "PENDING", 0, List.of());
+        tasks.put(id, task);
 
-        importExecutor.submit(() -> run(task, file));
+        importExecutor.submit(() -> run(id, fileName, file));
         return task;
     }
 
-    public ImportTask find(long id) {
+    public ImportTask find(int id) {
         ImportTask task = tasks.get(id);
         if (task == null) {
             throw new NotFoundException("No existe la importacion " + id);
@@ -65,27 +69,22 @@ public class ImportTaskService {
     }
 
     // Se ejecuta en un hilo del pool, no en el hilo de la peticion HTTP
-    private void run(ImportTask task, Path file) {
+    private void run(int id, String fileName, Path file) {
         runningImports.incrementAndGet();
-        task.markRunning();
+        tasks.put(id, new ImportTask(id, fileName, "RUNNING", 0, List.of()));
         try {
-            task.finish(importer.importFile(file));
+            // TODO: llamar aqui al importador transaccional de la Parte 1 (Guille).
+            // De momento solo se comprueba que el fichero es una lista JSON y se cuentan los registros.
+            JsonNode root = mapper.readTree(file.toFile());
+            if (root.isArray()) {
+                tasks.put(id, new ImportTask(id, fileName, "COMPLETED", root.size(), List.of()));
+            } else {
+                tasks.put(id, new ImportTask(id, fileName, "FAILED", 0, List.of("El fichero debe contener una lista JSON")));
+            }
         } catch (Exception e) {
-            task.finish(new JsonImporter.ImportResult(0, 0, List.of("Error inesperado: " + e.getMessage())));
+            tasks.put(id, new ImportTask(id, fileName, "FAILED", 0, List.of("No se puede leer el JSON: " + e.getMessage())));
         } finally {
             runningImports.decrementAndGet();
         }
-    }
-
-    // Solo se aceptan ficheros .json que esten dentro de la carpeta data/
-    private Path resolveFile(String fileName) {
-        if (fileName == null || !fileName.matches("[A-Za-z0-9_.-]+\\.json")) {
-            throw new IllegalArgumentException("Nombre de fichero no valido: " + fileName);
-        }
-        Path file = dataDir.resolve(fileName);
-        if (!Files.exists(file)) {
-            throw new NotFoundException("No existe el fichero " + fileName + " en la carpeta de datos");
-        }
-        return file;
     }
 }
