@@ -1,6 +1,6 @@
 -- =====================================================================
 -- VulnFollowUp · Comprobación rápida de integridad (manual)
--- Ejecutar DESPUÉS de V1 y V2:
+-- Ejecutar DESPUÉS de schema.sql y data.sql:
 --   psql -U vfu_app -d vulnfollowup -f database/tests/integrity_check.sql
 -- Todo va dentro de una transacción que se deshace al final:
 -- la base de datos queda igual que estaba.

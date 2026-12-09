@@ -1,5 +1,5 @@
 -- =====================================================================
--- VulnFollowUp · V1__schema.sql
+-- VulnFollowUp · schema.sql
 -- Creación del esquema de la base de datos (PostgreSQL 16)
 -- Módulo: Acceso a Datos + Sistemas de Gestión Empresarial (Parte 1)
 --

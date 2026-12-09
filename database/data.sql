@@ -1,6 +1,6 @@
 -- =====================================================================
--- VulnFollowUp · V2__seed_users.sql
--- Carga inicial fija: roles y usuarios de prueba (CU1)
+-- VulnFollowUp · data.sql
+-- Carga inicial: roles y usuarios de prueba (CU1)
 --
 -- Contraseña de TODOS los usuarios de demo: Demo1234!
 -- Es una contraseña SOLO de demostración. Se guarda como hash BCrypt
