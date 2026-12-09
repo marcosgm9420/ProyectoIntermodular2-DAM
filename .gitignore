@@ -1,0 +1,25 @@
+# Compilados de Maven
+target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Configuracion local con credenciales (solo se sube .env.example)
+.env
+
+# Certificados SSL (se generan en local con scripts/generate-cert)
+*.p12
+*.jks
+backend/certs/
+
+# Cliente Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
