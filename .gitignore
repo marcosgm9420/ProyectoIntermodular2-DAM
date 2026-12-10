@@ -20,6 +20,8 @@ android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
+# Copia del certificado local que hace el build de Android (cada uno genera el suyo)
+android/app/src/main/res/raw/vulnfollowup_cert.crt
 
 # Sistema
 .DS_Store
@@ -28,3 +30,7 @@ Thumbs.db
 # Carpetas de la vista local de Postman (no forman parte del proyecto)
 .postman/
 /postman/
+
+# Cliente web
+web/node_modules/
+web/dist/

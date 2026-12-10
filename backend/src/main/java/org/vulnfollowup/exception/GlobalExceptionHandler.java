@@ -1,5 +1,6 @@
 package org.vulnfollowup.exception;
 
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -33,6 +34,13 @@ public class GlobalExceptionHandler {
         return new ErrorResponse("VALIDATION_ERROR", ex.getMessage(), List.of());
     }
 
+    // 401: usuario o contraseña incorrectos en el login
+    @ExceptionHandler(UnauthorizedException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErrorResponse unauthorized(UnauthorizedException ex) {
+        return new ErrorResponse("UNAUTHORIZED", ex.getMessage(), List.of());
+    }
+
     // 404
     @ExceptionHandler(NotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
@@ -45,5 +53,13 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse conflict(ConflictException ex) {
         return new ErrorResponse("CONFLICT", ex.getMessage(), List.of());
+    }
+
+    // 409: dos peticiones modificaron la misma fila a la vez y @Version rechaza la segunda
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse concurrentUpdate(OptimisticLockingFailureException ex) {
+        return new ErrorResponse("CONCURRENT_UPDATE",
+                "Otro usuario ha modificado este registro a la vez; vuelve a cargarlo e intentalo de nuevo", List.of());
     }
 }

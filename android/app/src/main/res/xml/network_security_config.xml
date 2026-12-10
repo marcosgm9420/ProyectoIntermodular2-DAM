@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Solo se permite HTTPS (nada de HTTP en claro).
+    Para el servidor local (10.0.2.2 = el PC visto desde el emulador) se confia
+    en nuestro certificado autofirmado, que se copia a res/raw al compilar.
+    El resto de dominios usan los certificados normales del sistema.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+
+    <domain-config>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <trust-anchors>
+            <certificates src="@raw/vulnfollowup_cert" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

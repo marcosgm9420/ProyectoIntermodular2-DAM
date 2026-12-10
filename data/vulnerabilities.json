@@ -1,0 +1,453 @@
+[
+  {
+    "code": "VFU-0001",
+    "cveId": null,
+    "title": "API de pagos sin autenticación",
+    "description": "Exposición de una API de pagos sin autenticación",
+    "discoveredAt": "2026-10-01",
+    "status": "PENDING_REMEDIATION",
+    "assigneeUsername": "analyst1",
+    "targetDate": "2026-12-15",
+    "assetCodes": [
+      "AST-001"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "baseScore": 9.8,
+      "severity": "CRITICAL"
+    }
+  },
+  {
+    "code": "VFU-0002",
+    "cveId": null,
+    "title": "Control de acceso insuficiente en el panel de administración",
+    "description": "El panel de administración no comprueba bien los permisos del usuario",
+    "discoveredAt": "2026-10-03",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": "2026-12-20",
+    "assetCodes": [
+      "AST-002",
+      "AST-008"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "baseScore": 8.8,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0003",
+    "cveId": null,
+    "title": "Manipulación de solicitudes en un servicio interno",
+    "description": "Un servicio interno acepta peticiones modificadas sin validarlas",
+    "discoveredAt": "2026-10-05",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": null,
+    "assetCodes": [
+      "AST-003"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "baseScore": 7.5,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0004",
+    "cveId": null,
+    "title": "Divulgación de información en un endpoint",
+    "description": "Un endpoint devuelve información interna limitada",
+    "discoveredAt": "2026-10-06",
+    "status": "RESOLVED",
+    "assigneeUsername": "analyst2",
+    "targetDate": "2026-11-30",
+    "assetCodes": [
+      "AST-003"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "baseScore": 5.3,
+      "severity": "MEDIUM"
+    }
+  },
+  {
+    "code": "VFU-0005",
+    "cveId": null,
+    "title": "Acceso no autorizado a facturación",
+    "description": "Acceso no autorizado a operaciones de facturación",
+    "discoveredAt": "2026-10-08",
+    "status": "PENDING_REMEDIATION",
+    "assigneeUsername": "analyst2",
+    "targetDate": "2026-12-12",
+    "assetCodes": [
+      "AST-004"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "baseScore": 9.3,
+      "severity": "CRITICAL"
+    }
+  },
+  {
+    "code": "VFU-0006",
+    "cveId": null,
+    "title": "Permisos excesivos en una cuenta de servicio",
+    "description": "Una cuenta de servicio tiene más permisos de los necesarios",
+    "discoveredAt": "2026-10-09",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": null,
+    "assetCodes": [
+      "AST-002"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "baseScore": 7.8,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0007",
+    "cveId": null,
+    "title": "Alteración de datos por petición no validada",
+    "description": "Alteración de datos mediante una petición no validada",
+    "discoveredAt": "2026-10-10",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": "2027-01-15",
+    "assetCodes": [
+      "AST-005"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "baseScore": 7.5,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0008",
+    "cveId": null,
+    "title": "Exposición de metadatos internos",
+    "description": "El servidor muestra la versión y rutas internas en las cabeceras",
+    "discoveredAt": "2026-10-12",
+    "status": "CLOSED",
+    "assigneeUsername": "analyst1",
+    "targetDate": "2026-11-15",
+    "assetCodes": [
+      "AST-002"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "baseScore": 3.1,
+      "severity": "LOW"
+    }
+  },
+  {
+    "code": "VFU-0009",
+    "cveId": null,
+    "title": "Recurso de consulta sin autenticación",
+    "description": "Falta de autenticación en un recurso de consulta de informes",
+    "discoveredAt": "2026-10-14",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": "2026-12-18",
+    "assetCodes": [
+      "AST-006"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "baseScore": 8.7,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0010",
+    "cveId": null,
+    "title": "Restricción insuficiente en funciones de usuario",
+    "description": "Un usuario normal puede ejecutar funciones reservadas",
+    "discoveredAt": "2026-10-15",
+    "status": "PENDING_REMEDIATION",
+    "assigneeUsername": "analyst1",
+    "targetDate": "2027-01-10",
+    "assetCodes": [
+      "AST-007"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "baseScore": 8.8,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0011",
+    "cveId": null,
+    "title": "Modificación no autorizada de parámetros",
+    "description": "Se pueden modificar parámetros de una operación de pago",
+    "discoveredAt": "2026-10-17",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": null,
+    "assetCodes": [
+      "AST-001"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "baseScore": 7.5,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0012",
+    "cveId": null,
+    "title": "XSS reflejado en el portal de clientes",
+    "description": "Un parámetro de búsqueda se muestra sin escapar",
+    "discoveredAt": "2026-10-19",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": "2027-01-20",
+    "assetCodes": [
+      "AST-007"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "baseScore": 6.1,
+      "severity": "MEDIUM"
+    }
+  },
+  {
+    "code": "VFU-0013",
+    "cveId": null,
+    "title": "Operación administrativa accesible desde fuera",
+    "description": "Acceso externo a una operación administrativa",
+    "discoveredAt": "2026-10-21",
+    "status": "PENDING_REMEDIATION",
+    "assigneeUsername": "analyst2",
+    "targetDate": "2026-12-11",
+    "assetCodes": [
+      "AST-008"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "baseScore": 9.8,
+      "severity": "CRITICAL"
+    }
+  },
+  {
+    "code": "VFU-0014",
+    "cveId": null,
+    "title": "Validación insuficiente de privilegios",
+    "description": "Validación insuficiente de privilegios en el portal",
+    "discoveredAt": "2026-10-23",
+    "status": "RESOLVED",
+    "assigneeUsername": "analyst1",
+    "targetDate": "2026-12-01",
+    "assetCodes": [
+      "AST-007"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "baseScore": 6.9,
+      "severity": "MEDIUM"
+    }
+  },
+  {
+    "code": "VFU-0015",
+    "cveId": "CVE-2021-44228",
+    "title": "Log4Shell en el servidor de aplicaciones",
+    "description": "El servidor usa una versión vulnerable de Apache Log4j 2",
+    "discoveredAt": "2026-10-25",
+    "status": "PENDING_REMEDIATION",
+    "assigneeUsername": "analyst1",
+    "targetDate": "2026-12-10",
+    "assetCodes": [
+      "AST-002",
+      "AST-006"
+    ],
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+    ],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "baseScore": 10.0,
+      "severity": "CRITICAL"
+    }
+  },
+  {
+    "code": "VFU-0016",
+    "cveId": "CVE-2014-0160",
+    "title": "Heartbleed en la base de datos de pruebas",
+    "description": "El servidor de la base de datos de pruebas usa una versión de OpenSSL afectada por Heartbleed",
+    "discoveredAt": "2026-10-27",
+    "status": "CLOSED",
+    "assigneeUsername": "analyst2",
+    "targetDate": "2026-11-20",
+    "assetCodes": [
+      "AST-005"
+    ],
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2014-0160"
+    ],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "baseScore": 7.5,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0017",
+    "cveId": "CVE-2022-22965",
+    "title": "Spring4Shell en la API de pagos",
+    "description": "Ejecución remota de código por data binding en Spring Framework",
+    "discoveredAt": "2026-10-29",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": "2026-12-19",
+    "assetCodes": [
+      "AST-001",
+      "AST-004"
+    ],
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2022-22965"
+    ],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "baseScore": 9.8,
+      "severity": "CRITICAL"
+    }
+  },
+  {
+    "code": "VFU-0018",
+    "cveId": null,
+    "title": "Uso indebido de una cuenta con permisos restringidos",
+    "description": "Una cuenta de pruebas puede leer datos de otros entornos",
+    "discoveredAt": "2026-11-02",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": null,
+    "assetCodes": [
+      "AST-005"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+      "baseScore": 3.3,
+      "severity": "LOW"
+    }
+  },
+  {
+    "code": "VFU-0019",
+    "cveId": "CVE-2023-44487",
+    "title": "HTTP/2 Rapid Reset en el servidor web",
+    "description": "Denegación de servicio mediante cancelación rápida de flujos HTTP/2",
+    "discoveredAt": "2026-11-05",
+    "status": "RESOLVED",
+    "assigneeUsername": "analyst2",
+    "targetDate": "2026-12-05",
+    "assetCodes": [
+      "AST-002"
+    ],
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2023-44487"
+    ],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "baseScore": 7.5,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0020",
+    "cveId": null,
+    "title": "Divulgación de información de baja sensibilidad",
+    "description": "El portal muestra mensajes de error con detalles técnicos",
+    "discoveredAt": "2026-11-08",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": null,
+    "assetCodes": [
+      "AST-007"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "baseScore": 5.3,
+      "severity": "MEDIUM"
+    }
+  },
+  {
+    "code": "VFU-0021",
+    "cveId": null,
+    "title": "Modificación de datos de facturación",
+    "description": "Modificación de información sin autorizacion suficiente",
+    "discoveredAt": "2026-11-15",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": "2027-01-31",
+    "assetCodes": [
+      "AST-004"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "3.1",
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "baseScore": 7.5,
+      "severity": "HIGH"
+    }
+  },
+  {
+    "code": "VFU-0022",
+    "cveId": null,
+    "title": "Credenciales por defecto en la API de informes",
+    "description": "La API de informes mantiene un usuario de pruebas activo",
+    "discoveredAt": "2026-12-01",
+    "status": "OPEN",
+    "assigneeUsername": null,
+    "targetDate": "2026-12-31",
+    "assetCodes": [
+      "AST-006"
+    ],
+    "references": [],
+    "cvss": {
+      "version": "4.0",
+      "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "baseScore": 9.3,
+      "severity": "CRITICAL"
+    }
+  }
+]
