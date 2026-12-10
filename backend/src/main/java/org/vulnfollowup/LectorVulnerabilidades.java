@@ -1,8 +1,8 @@
 
 package org.vulnfollowup;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.InputStream;
 import java.util.Set;
@@ -48,9 +48,9 @@ public class LectorVulnerabilidades {
                     correctas++;
 
                     System.out.println(
-                            v.get("identificador").asText()
+                            v.get("identificador").asString()
                                     + " | "
-                                    + v.get("descripcion").asText()
+                                    + v.get("descripcion").asString()
                                     + " | CVSS: "
                                     + v.get("puntuacionBase").asDouble()
                     );
@@ -91,8 +91,8 @@ public class LectorVulnerabilidades {
         for (String campo : campos) {
 
             if (!v.hasNonNull(campo)
-                    || !v.get(campo).isTextual()
-                    || v.get(campo).asText().isBlank()) {
+                    || !v.get(campo).isString()
+                    || v.get(campo).asString().isBlank()) {
                 return false;
             }
         }
@@ -102,10 +102,10 @@ public class LectorVulnerabilidades {
             return false;
         }
 
-        String version = v.get("versionCVSS").asText();
-        String vector = v.get("vectorBase").asText();
+        String version = v.get("versionCVSS").asString();
+        String vector = v.get("vectorBase").asString();
         double puntuacion = v.get("puntuacionBase").asDouble();
-        String estado = v.get("estadoInicial").asText();
+        String estado = v.get("estadoInicial").asString();
 
         if (!version.equals("3.1") && !version.equals("4.0")) {
             return false;
