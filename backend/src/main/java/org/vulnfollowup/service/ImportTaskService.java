@@ -2,6 +2,8 @@ package org.vulnfollowup.service;
 
 import tools.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.vulnfollowup.entity.ImportJob;
 import org.vulnfollowup.entity.ImportStatus;
@@ -29,8 +31,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Service
 public class ImportTaskService {
 
-    // Hasta que haya login (Parte 3) las importaciones se registran a nombre de admin
-    private static final String IMPORT_USER = "admin";
+    // Si no hay usuario autenticado (por ejemplo una carga interna) se registra a nombre de admin
+    private static final String DEFAULT_USER = "admin";
 
     private final ExecutorService importExecutor;
     private final VulnerabilityImportService importService;
@@ -64,8 +66,16 @@ public class ImportTaskService {
         ImportTask task = new ImportTask(id, fileName, "PENDING", 0, List.of());
         tasks.put(id, task);
 
-        importExecutor.submit(() -> run(id, fileName, file));
+        // El usuario se lee aqui, en el hilo de la peticion: el hilo del pool no tiene el contexto de seguridad
+        String username = currentUsername();
+        importExecutor.submit(() -> run(id, fileName, file, username));
         return task;
+    }
+
+    private static String currentUsername() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return (auth != null && auth.isAuthenticated() && !"anonymousUser".equals(auth.getName()))
+                ? auth.getName() : DEFAULT_USER;
     }
 
     public ImportTask find(int id) {
@@ -81,14 +91,14 @@ public class ImportTaskService {
     }
 
     // Se ejecuta en un hilo del pool, no en el hilo de la peticion HTTP
-    private void run(int id, String fileName, Path file) {
+    private void run(int id, String fileName, Path file, String username) {
         runningImports.incrementAndGet();
         tasks.put(id, new ImportTask(id, fileName, "RUNNING", 0, List.of()));
         ImportJob job = new ImportJob();
         job.setFileName(fileName);
         try {
             // Importador transaccional (Parte 1): o se guardan todos los registros o ninguno
-            ImportResult result = importService.importFile(file, IMPORT_USER);
+            ImportResult result = importService.importFile(file, username);
             tasks.put(id, new ImportTask(id, fileName, "COMPLETED", result.totalRecords(), List.of()));
             job.setStatus(ImportStatus.COMPLETED);
             job.setTotalRecords(result.totalRecords());
