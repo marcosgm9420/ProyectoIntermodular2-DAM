@@ -1,5 +1,6 @@
 package org.vulnfollowup.exception;
 
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -45,5 +46,13 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErrorResponse conflict(ConflictException ex) {
         return new ErrorResponse("CONFLICT", ex.getMessage(), List.of());
+    }
+
+    // 409: dos peticiones modificaron la misma fila a la vez y @Version rechaza la segunda
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse concurrentUpdate(OptimisticLockingFailureException ex) {
+        return new ErrorResponse("CONCURRENT_UPDATE",
+                "Otro usuario ha modificado este registro a la vez; vuelve a cargarlo e intentalo de nuevo", List.of());
     }
 }
