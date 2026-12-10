@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">VulnFollowUp</string>
+    <string name="username">Usuario</string>
+    <string name="password">Contraseña</string>
+    <string name="login">Iniciar sesión</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="empty_fields">Escribe el usuario y la contraseña</string>
+    <string name="bad_credentials">Usuario o contraseña incorrectos</string>
+    <string name="connection_error">No se puede conectar con el servidor: %1$s</string>
+    <string name="welcome">Sesión iniciada como %1$s</string>
+</resources>
