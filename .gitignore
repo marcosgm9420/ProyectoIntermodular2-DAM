@@ -1,0 +1,30 @@
+# Compilados
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Configuracion local y secretos (solo se sube .env.example)
+.env
+*.p12
+*.jks
+
+# Certificados SSL generados en local con scripts/generate-cert
+backend/certs/
+
+# Cliente Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Carpetas de la vista local de Postman (no forman parte del proyecto)
+.postman/
+/postman/

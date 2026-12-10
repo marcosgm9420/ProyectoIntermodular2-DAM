@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: vulnfollowup
+  config:
+    # Lee las variables del fichero .env (no se sube a git, ver .env.example)
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/vulnfollowup}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8443}
+  # HTTPS con el certificado generado por scripts/generate-cert (no se sube a git)
+  ssl:
+    enabled: true
+    key-store: file:${SSL_KEYSTORE_PATH:certs/vulnfollowup.p12}
+    key-store-password: ${SSL_KEYSTORE_PASSWORD}
+    key-store-type: PKCS12
+    key-alias: vulnfollowup
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+  import:
+    data-dir: ${IMPORT_DATA_DIR:../data}
+    threads: ${IMPORT_THREADS:2}
