@@ -1,17 +1,18 @@
-# Compilados de Maven
+# Compilados
 target/
+*.class
 
-# IDEs
+# IDE
 .idea/
 *.iml
 .vscode/
 
-# Configuracion local con credenciales (solo se sube .env.example)
+# Configuracion local y secretos (solo se sube .env.example)
 .env
-
-# Certificados SSL (se generan en local con scripts/generate-cert)
 *.p12
 *.jks
+
+# Certificados SSL generados en local con scripts/generate-cert
 backend/certs/
 
 # Cliente Android
@@ -20,6 +21,10 @@ android/build/
 android/app/build/
 android/local.properties
 
-# Sistema operativo
+# Sistema
 .DS_Store
 Thumbs.db
+
+# Carpetas de la vista local de Postman (no forman parte del proyecto)
+.postman/
+/postman/
