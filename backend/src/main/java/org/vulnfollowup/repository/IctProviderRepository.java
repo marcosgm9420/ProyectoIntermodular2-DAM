@@ -8,4 +8,6 @@ import java.util.Optional;
 public interface IctProviderRepository extends JpaRepository<IctProvider, Long> {
 
     Optional<IctProvider> findByCode(String code);
+
+    boolean existsByName(String name);
 }
