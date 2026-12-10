@@ -30,3 +30,7 @@ Thumbs.db
 # Carpetas de la vista local de Postman (no forman parte del proyecto)
 .postman/
 /postman/
+
+# Cliente web
+web/node_modules/
+web/dist/
