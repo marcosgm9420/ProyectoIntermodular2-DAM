@@ -34,6 +34,13 @@ public class GlobalExceptionHandler {
         return new ErrorResponse("VALIDATION_ERROR", ex.getMessage(), List.of());
     }
 
+    // 401: usuario o contraseña incorrectos en el login
+    @ExceptionHandler(UnauthorizedException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public ErrorResponse unauthorized(UnauthorizedException ex) {
+        return new ErrorResponse("UNAUTHORIZED", ex.getMessage(), List.of());
+    }
+
     // 404
     @ExceptionHandler(NotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
