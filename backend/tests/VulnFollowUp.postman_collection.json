@@ -895,7 +895,10 @@
                 "exec": [
                   "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
                   "const body = pm.response.json();",
-                  "pm.test(\"COMPLETED\", () => pm.expect(body.status).to.eql(\"COMPLETED\"));",
+                  "// La primera vez se importa todo (COMPLETED). Si la coleccion se repite, los registros",
+                  "// ya existen y el importador los rechaza todos y hace rollback: tambien es correcto.",
+                  "const yaImportado = body.status === \"FAILED\" && body.errors.every(e => e.includes(\"ya existe\"));",
+                  "pm.test(\"COMPLETED (o ya importado antes)\", () => pm.expect(body.status === \"COMPLETED\" || yaImportado).to.be.true);",
                   "pm.test(\"Al menos 20 registros\", () => pm.expect(body.totalRecords).to.be.at.least(20));"
                 ]
               }
