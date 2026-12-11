@@ -1,23 +1,79 @@
+:root {
+  --primary: #1f4e79;
+  --primary-light: #2e75b6;
+  --bg: #f4f6f9;
+  --text: #1f2933;
+  --muted: #667085;
+  --border: #e3e7ee;
+  --critical: #c00000;
+  --high: #e46c0a;
+  --medium: #bf9000;
+  --low: #548235;
+}
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f4f6f9; color: #222; }
-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #1f4e79; color: #fff; }
-header button { margin-left: 8px; }
-main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: var(--bg); color: var(--text); }
+h1 { margin: 0 0 20px; font-size: 24px; }
+h2 { margin: 28px 0 12px; font-size: 16px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+code { font-size: 12px; background: #eef1f6; padding: 2px 6px; border-radius: 4px; }
+
+/* Estructura: menú lateral + contenido */
+.shell { display: flex; min-height: 100vh; }
+.sidebar { width: 230px; background: var(--primary); color: #fff; display: flex; flex-direction: column; padding: 20px 14px; position: sticky; top: 0; height: 100vh; }
+.brand { font-size: 18px; font-weight: 700; margin: 0 8px 24px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.nav-item { text-align: left; background: transparent; color: #cfe0f1; padding: 10px 12px; }
+.nav-item:hover { background: rgba(255,255,255,.1); }
+.nav-item.active { background: rgba(255,255,255,.18); color: #fff; font-weight: 600; }
+.user-box { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px 0; border-top: 1px solid rgba(255,255,255,.2); font-size: 13px; }
+.user-box span { color: #cfe0f1; margin-bottom: 8px; }
+.content { flex: 1; min-width: 0; }
+.demo-banner { background: #fff4d6; color: #7a5a00; text-align: center; padding: 6px; font-size: 13px; }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 24px; }
+
+/* Formularios y botones */
+input, select { padding: 9px 10px; border: 1px solid #c4cad4; border-radius: 6px; font-size: 14px; background: #fff; }
+button { padding: 10px 14px; border: 0; border-radius: 6px; background: var(--primary-light); color: #fff; cursor: pointer; font-size: 14px; }
+button:disabled { opacity: .6; cursor: default; }
+button.secondary { background: rgba(255,255,255,.14); }
+.filters button.secondary { background: #e8ecf3; color: var(--text); }
+.muted { color: var(--muted); }
+.error { background: #fde9e7; color: var(--critical); padding: 8px 12px; border-radius: 6px; }
+
+/* Login */
 .login { max-width: 360px; margin-top: 10vh; text-align: center; }
 .login form { display: flex; flex-direction: column; gap: 14px; text-align: left; }
 .login label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-input, select { padding: 10px; border: 1px solid #bbb; border-radius: 6px; font-size: 14px; }
-button { padding: 10px 14px; border: 0; border-radius: 6px; background: #2e75b6; color: #fff; cursor: pointer; }
-button:disabled { opacity: .6; }
-.muted { color: #666; }
-.error { background: #fde9e7; color: #c00000; padding: 8px 12px; border-radius: 6px; }
-.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
-.card { background: #fff; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; font-size: 12px; border-left: 6px solid #1f4e79; }
-.card b { font-size: 26px; }
-table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 12px; }
-th, td { padding: 8px 10px; border-bottom: 1px solid #e3e3e3; text-align: left; font-size: 13px; }
-.chip { color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; background: #7f7f7f; }
-.sev-CRITICAL { border-color: #c00000; } .chip.sev-CRITICAL { background: #c00000; }
-.sev-HIGH { border-color: #e46c0a; } .chip.sev-HIGH { background: #e46c0a; }
-.sev-MEDIUM { border-color: #bf9000; } .chip.sev-MEDIUM { background: #bf9000; }
-.sev-LOW { border-color: #548235; } .chip.sev-LOW { background: #548235; }
+
+/* Tarjetas del panel */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.card { background: #fff; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 2px; border-left: 6px solid var(--primary); box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+.card b { font-size: 28px; }
+.card span { font-size: 13px; color: var(--muted); }
+
+/* Filtros y tabla */
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; background: #fff; padding: 14px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.filters input[type=number] { width: 110px; }
+.table-wrap { overflow-x: auto; background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
+th { color: var(--muted); font-weight: 600; background: #fafbfd; }
+.empty { text-align: center; padding: 28px; }
+
+/* Etiquetas de severidad y estado */
+.chip { color: #fff; padding: 3px 9px; border-radius: 10px; font-size: 11px; font-weight: 600; background: #7f7f7f; white-space: nowrap; }
+.sev-CRITICAL { border-color: var(--critical); } .chip.sev-CRITICAL { background: var(--critical); }
+.sev-HIGH { border-color: var(--high); } .chip.sev-HIGH { background: var(--high); }
+.sev-MEDIUM { border-color: var(--medium); } .chip.sev-MEDIUM { background: var(--medium); }
+.sev-LOW { border-color: var(--low); } .chip.sev-LOW { background: var(--low); }
+.status { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 10px; background: #e8ecf3; white-space: nowrap; }
+.status-OPEN { background: #fde9e7; color: var(--critical); }
+.status-PENDING_REMEDIATION { background: #fff1db; color: #a05a00; }
+.status-RESOLVED { background: #e3f1dc; color: #3d6a22; }
+.status-CLOSED { background: #e8ecf3; color: #475467; }
+
+@media (max-width: 760px) {
+  .shell { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; }
+  .sidebar nav { flex-direction: row; }
+}
